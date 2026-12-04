@@ -85,7 +85,7 @@ services:
   #   restart: unless-stopped
 
   grafana:
-    image: grafana/grafana-oss:9.1.6  # alpine is default
+    image: grafana/grafana:9.1.6  # alpine is default; grafana-oss stopped publishing in 2026
     depends_on:
       - influxdb
     user: "472"
