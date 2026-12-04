@@ -1,13 +1,26 @@
-# Dependabot configuration
+# Monthly version updates. The 7-day cooldown is a supply-chain guard: a release must be a
+# week old before Dependabot proposes it, giving maintainers time to notice a compromised one.
+#
+# Out of Dependabot's reach: the SilverLine images whose versions come from env variables
+# (APPLAUNCHER_RUNTIME_VERSION in env.default), and the dashboard's own dependencies, which
+# arenaxr/program-dashboard's Dependabot updates (Dependabot never looks inside a submodule).
+
 version: 2
 updates:
-  - package-ecosystem: "docker"
+  # The stack's third-party images in docker-compose.yaml: InfluxDB and Grafana.
+  - package-ecosystem: "docker-compose"
     directory: "/"
     schedule:
       interval: "monthly"
     cooldown:
       default-days: 7
+    ignore:
+      # InfluxDB 3 is a different engine that cannot read a 2.x data volume: moving to it
+      # is a deliberate migration, not a bump.
+      - dependency-name: "influxdb"
+        update-types: ["version-update:semver-major"]
 
+  # The manual restart workflow's actions, pinned by commit.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
@@ -15,15 +28,9 @@ updates:
     cooldown:
       default-days: 7
 
+  # The dashboard submodule: proposes the newest commit on program-dashboard's main.
   - package-ecosystem: "gitsubmodule"
     directory: "/"
-    schedule:
-      interval: "monthly"
-    cooldown:
-      default-days: 7
-
-  - package-ecosystem: "npm"
-    directory: "/dashboard"
     schedule:
       interval: "monthly"
     cooldown:
