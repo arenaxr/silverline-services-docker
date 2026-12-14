@@ -43,7 +43,7 @@ services:
     restart: unless-stopped
 
   influxdb:
-    image: influxdb:2.4-alpine 
+    image: influxdb:2.9-alpine 
     environment: 
       - DOCKER_INFLUXDB_INIT_MODE=setup
       - DOCKER_INFLUXDB_INIT_USERNAME=${DOCKER_INFLUXDB_INIT_USERNAME}
