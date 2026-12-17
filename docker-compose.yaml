@@ -26,10 +26,8 @@ services:
       # NOTE: dashboard config is only reflected when container is built
       context: dashboard
       dockerfile: Dockerfile
-      args:
-        #- DCONF_PUBSUBURL='${MQTT_WEBHOST}\/${MQTT_WEBHOST_PATH}\/' # must be a valid sed expression
-        - DCONF_PUBSUBUSERNAME='${MQTT_USER}'
-        - DCONF_PUBSUBPASSWORD='${MQTT_PWD}'
+      # Build args end up in config.js, which every visitor can read, so never pass logins here.
+      # The dashboard connects to MQTT with the ARENA login of the person viewing it.
     volumes:
       - ./conf/nginx.conf.template:/etc/nginx/templates/default.conf.template
     environment: 
