@@ -37,19 +37,19 @@ cp env.default .env
 ...
 
 # MQTT
-# mqtt broker; e.g.: arena-dev1.conix.io (compose-from-arena-services.sh will get this config from arena-services-docker)
+# mqtt broker; e.g.: arena-dev1.conix.io (init-env-from-arena-services.sh will get this config from arena-services-docker)
 MQTT_SERVER=broker-host
-# mqtt broker port; e.g.: 8883 (compose-from-arena-services.sh will get this config from arena-services-docker)
+# mqtt broker port; e.g.: 8883 (init-env-from-arena-services.sh will get this config from arena-services-docker)
 MQTT_SERVER_PORT=broker-port
-# mqtt broker host for websocket connections; e.g.: arena-dev1.conix.io (compose-from-arena-services.sh will get this config from arena-services-docker)
+# mqtt broker host for websocket connections; e.g.: arena-dev1.conix.io (init-env-from-arena-services.sh will get this config from arena-services-docker)
 MQTT_WEBHOST=broker-web-host 
 # mqtt broker endpoint for websocket connections; 'mqtt' is usually a safe default
 MQTT_WEBHOST_PATH=mqtt
 # keepalive topic; this is usually a safe default
 MQTT_TOPIC=realm/proc/keepalive/# 
-# mqtt username; e.g.: cli (compose-from-arena-services.sh will get this config from arena-services-docker)
+# mqtt username; e.g.: cli (init-env-from-arena-services.sh will get this config from arena-services-docker)
 MQTT_USER=auser
-# mqtt password; e.g.: a very long JWT: eyJ0eXAiOiJKV1QiLCJhbGc...  (compose-from-arena-services.sh will get this config from arena-services-docker)
+# mqtt password; e.g.: a very long JWT: eyJ0eXAiOiJKV1QiLCJhbGc...  (init-env-from-arena-services.sh will get this config from arena-services-docker)
 MQTT_PWD=apasswd
 
 # Dashboard 

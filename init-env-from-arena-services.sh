@@ -1,6 +1,6 @@
 #!/bin/bash
-# fetches config from arena-services-docker and calls docker-compose
-# usage: ./compose-from-arena-services.sh [docker-compose SUBCOMMAND: up, down, ...]
+# writes the MQTT settings of arena-services-docker to .env
+# usage: ./init-env-from-arena-services.sh
 
 # read path to arena-services-docker from arena-services-folder.env if exists
 [ -f "arena-services-folder.env" ] && source arena-services-folder.env
@@ -30,6 +30,8 @@ source  $ARENA_SERVICES_FOLDER/secret.env
 
 # define env based on config in arena-services-docker
 export MQTT_SERVER=${MQTT_HOSTNAME}
+# in a container, localhost is the container itself
+[ "$MQTT_SERVER" = "localhost" ] && MQTT_SERVER=host.docker.internal
 export MQTT_SERVER_PORT=${MQTT_PORT}
 export MQTT_WEBHOST="ws:\/\/${HOSTNAME}"
 export MQTT_USER=arena_arts
@@ -39,11 +41,13 @@ echo "MQTT_SERVER=${MQTT_SERVER}"
 echo "MQTT_SERVER_PORT=${MQTT_SERVER_PORT}"
 echo "MQTT_WEBHOST=${MQTT_WEBHOST}"
 echo "MQTT_USER=arena_arts"
-echo "MQTT_PWD=${MQTT_PWD}"
+echo "MQTT_PWD=(hidden)"
 
-# replace values in .env
-sed -i "s/MQTT_SERVER=.*/MQTT_SERVER=\"${MQTT_SERVER}\"/" ./.env 
-sed -i "s/MQTT_SERVER_PORT=.*/MQTT_SERVER_PORT=${MQTT_SERVER_PORT}/" ./.env 
-sed -i "s/MQTT_WEBHOST=.*/MQTT_WEBHOST=\"${MQTT_WEBHOST}\"/" ./.env 
-sed -i "s/MQTT_USER=.*/MQTT_USER=\"${MQTT_USER}\"/" ./.env 
-sed -i "s/MQTT_PWD=.*/MQTT_PWD=\"${MQTT_PWD}\"/" ./.env 
+# replace values in .env; -i with a suffix attached works with both GNU and macOS sed
+sed -i.bak \
+    -e "s/^MQTT_SERVER=.*/MQTT_SERVER=\"${MQTT_SERVER}\"/" \
+    -e "s/^MQTT_SERVER_PORT=.*/MQTT_SERVER_PORT=${MQTT_SERVER_PORT}/" \
+    -e "s/^MQTT_WEBHOST=.*/MQTT_WEBHOST=\"${MQTT_WEBHOST}\"/" \
+    -e "s/^MQTT_USER=.*/MQTT_USER=\"${MQTT_USER}\"/" \
+    -e "s/^MQTT_PWD=.*/MQTT_PWD=\"${MQTT_PWD}\"/" \
+    ./.env && rm ./.env.bak
