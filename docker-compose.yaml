@@ -43,7 +43,7 @@ services:
     restart: unless-stopped
 
   influxdb:
-    image: influxdb:2.4-alpine 
+    image: influxdb:2.10.3-alpine
     environment: 
       - DOCKER_INFLUXDB_INIT_MODE=setup
       - DOCKER_INFLUXDB_INIT_USERNAME=${DOCKER_INFLUXDB_INIT_USERNAME}
@@ -85,13 +85,14 @@ services:
   #   restart: unless-stopped
 
   grafana:
-    image: grafana/grafana:9.1.6  # alpine is default; grafana-oss stopped publishing in 2026
+    image: grafana/grafana:13.3.3  # alpine is default; grafana-oss stopped publishing in 2026
     depends_on:
       - influxdb
     user: "472"
     environment:
       - TZ=${TZ}
       - GF_INSTALL_PLUGINS=${GF_INSTALL_PLUGINS}
+      - GF_PLUGINS_PREINSTALL_DISABLED=true  # no downloads of unpinned plugins at startup
       - GF_SERVER_ROOT_URL=${GF_SERVER_ROOT_URL}
       - GF_SERVER_SERVE_FROM_SUB_PATH=true
       - GF_SECURITY_ADMIN_USER=${GF_SECURITY_ADMIN_USER}
