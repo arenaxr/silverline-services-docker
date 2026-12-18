@@ -69,6 +69,12 @@ server {
     return 200 "healthy\n";
   }
 
+  # config.js keeps its name when its content changes, so browsers must check for a new version.
+  location = /config.js {
+    root /app;
+    add_header Cache-Control "no-cache";
+  }
+
   location / {
     root /app;
     index index.html index.html;
