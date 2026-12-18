@@ -13,7 +13,7 @@ The dashboard is a submodule of this repo. Orchestrator and runtime are started 
 
 ## Quick Setup
 
-1. We need [docker](https://docs.docker.com/get-docker/) and [docker-compose](https://docs.docker.com/compose/install/). 
+1. We need [Docker](https://docs.docker.com/get-docker/) with the [Compose plugin](https://docs.docker.com/compose/install/), which runs as `docker compose`. The scripts no longer use the old standalone `docker-compose` 1.x, which fails with `KeyError: 'ContainerConfig'` when it replaces a container on current Docker versions.
 
 2. Clone this repo (with ```--recurse-submodules``` to make sure you get the contents of the repositories added as submodules):
 
@@ -63,10 +63,10 @@ DASHBOARD_ORCHESTRATOR_API_PORT=orchestrator-port
 ```
 > Optionally, for a more secure setup, you can change the `DOCKER_INFLUXDB_INIT_PASSWORD` and `DOCKER_INFLUXDB_INIT_ADMIN_TOKEN`. They can be any random secret string.
 
-4. You should be good to start all services in background (`-d`) using `docker-compose`:
+4. You should be good to start all services in background (`-d`) using `docker compose`:
 
 ```bash
- docker-compose up -d
+docker compose up -d
 ```
 
 ### Update dashboard
@@ -76,5 +76,5 @@ To update with the lastest source:
 ```bash
 git pull --recurse-submodules
 git submodule update
-docker-compose up -d --no-deps --build dashboard
+docker compose up -d --no-deps --build dashboard
 ```

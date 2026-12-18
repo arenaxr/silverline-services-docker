@@ -3,10 +3,9 @@
 failed=false
 
 echo "Checking containers..."
-for service in $(docker-compose config --service)
+for service in $(docker compose config --services)
 do
-    container="silverline-services-docker_$service_1 "
-	if [ -z `docker-compose ps -q $service` ] || [ -z `docker ps -q --no-trunc | grep $(docker-compose ps -q $service)` ]; then
+	if [ -z `docker compose ps -q $service` ] || [ -z `docker ps -q --no-trunc | grep $(docker compose ps -q $service)` ]; then
 	  echo "$service: not running."
 	  failed=true
 	else
